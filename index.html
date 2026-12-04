@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tempusresan – engelska verb i tid</title>
+  <meta name="description" content="Engelsk grammatik för åk 7–9: tempus på engelska – present simple, present continuous, past simple, present perfect och future – och oregelbundna verb.">
+  <meta name="skolappar:version" content="1.1.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#24496b">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: the stations -->
+    <section class="screen" id="home">
+      <h1>Tempusresan</h1>
+      <p class="lead">Nu, då eller sen? Lär dig välja rätt tempus på engelska – och böj de oregelbundna verben utan att tveka.</p>
+      <div class="mastery" id="mastery" aria-live="polite"></div>
+      <div class="stations">
+        <button class="station" data-go="tl" type="button"><span class="ico" aria-hidden="true">⟷</span><b>Tidslinjen</b><small>styr tidsmaskinen – och sortera meningar</small><i id="star-tl"></i><em class="klar" id="klar-tl"></em></button>
+        <button class="station" data-go="sig" type="button"><span class="ico" aria-hidden="true">🔎</span><b>Signalorden</b><small>hitta ordet som avslöjar tempus</small><i id="star-sig"></i><em class="klar" id="klar-sig"></em></button>
+        <button class="station" data-go="build" type="button"><span class="ico" aria-hidden="true">🧩</span><b>Verbbygget</b><small>bygg verbet av hjälpverb och form</small><i id="star-build"></i><em class="klar" id="klar-build"></em></button>
+        <button class="station" data-go="irr" type="button"><span class="ico" aria-hidden="true">🪜</span><b>Verbstegen</b><small>go – went – gone: oregelbundna verb</small><i id="star-irr"></i><em class="klar" id="klar-irr"></em></button>
+        <button class="station" data-go="fix" type="button"><span class="ico" aria-hidden="true">✏️</span><b>Rätta texten</b><small>ett verb är fel – hitta och rätta det</small><i id="star-fix"></i><em class="klar" id="klar-fix"></em></button>
+        <button class="station" data-go="quiz" type="button"><span class="ico" aria-hidden="true">🎓</span><b>Slutprovet</b><small>åtta blandade frågor</small><i id="star-quiz"></i><em class="klar" id="klar-quiz"></em></button>
+      </div>
+      <div class="row foot">
+        <button class="link" data-go="info" type="button">Till läraren</button>
+        <span class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten.</span>
+      </div>
+    </section>
+
+    <!-- Station 1: the timeline – explore each tense, then place sentences on the right timeline -->
+    <section class="screen" id="tl" hidden>
+      <h2>Tidslinjen <span class="count" id="tl-count"></span></h2>
+      <div id="tl-explore">
+        <p class="task">Tidsmaskinen: flytta händelsen längs tidslinjen och välj hur den sker. Verbet ändras direkt.</p>
+        <div class="stage machine">
+          <div class="tm-line" id="tm-line"></div>
+          <p class="tm-sentence" id="tm-sentence" lang="en" aria-live="polite"></p>
+          <div class="tm-ctl">
+            <label class="label" for="tm-when">När händer det?</label>
+            <input type="range" id="tm-when" min="0" max="3" step="1" value="2">
+            <div class="tm-stops" id="tm-stops" role="group" aria-label="När händer det?"></div>
+            <p class="label" id="tm-how-l">Hur händer det?</p>
+            <div class="tm-how" id="tm-how" role="group" aria-labelledby="tm-how-l"></div>
+          </div>
+        </div>
+        <div class="stage explain" id="tl-show" aria-live="polite"></div>
+        <div class="mission" id="tm-mission" aria-live="polite"></div>
+        <p class="task small" id="tl-seen"></p>
+        <button class="primary" id="tl-go" type="button">Starta utmaningen</button>
+      </div>
+      <div id="tl-play" hidden>
+        <p class="task">Dra meningen till tidslinjen som passar – eller tryck på tidslinjen.</p>
+        <div class="dots" id="tl-dots" aria-hidden="true"></div>
+        <div class="deck"><div class="card sentence" id="tl-card" role="note"></div></div>
+        <div class="targets" id="tl-targets"></div>
+        <p class="feedback" id="tl-fb" aria-live="assertive"></p>
+        <button class="secondary" id="tl-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="tl-res"></div>
+    </section>
+
+    <!-- Station 2: signal words – tap the time word, then choose the verb form -->
+    <section class="screen" id="sig" hidden>
+      <h2>Signalorden <span class="count" id="sig-count"></span></h2>
+      <div id="sig-play">
+        <div class="dots" id="sig-dots" aria-hidden="true"></div>
+        <p class="task" id="sig-step"></p>
+        <p class="sentence-line" id="sig-text"></p>
+        <div class="choices" id="sig-choices"></div>
+        <p class="feedback" id="sig-fb" aria-live="assertive"></p>
+        <button class="secondary" id="sig-next" type="button" hidden>Nästa</button>
+      </div>
+      <div class="result" id="sig-res"></div>
+    </section>
+
+    <!-- Station 3: build the verb from an auxiliary and a form -->
+    <section class="screen" id="build" hidden>
+      <h2>Verbbygget <span class="count" id="build-count"></span></h2>
+      <div id="build-play">
+        <div class="dots" id="build-dots" aria-hidden="true"></div>
+        <p class="task">Bygg verbet: välj <b>hjälpverb</b> (eller inget) och <b>verbform</b>. Dra eller tryck.</p>
+        <details class="worked" id="build-worked"><summary>Se ett exempel steg för steg</summary>
+          <ol lang="sv">
+            <li>Meningen: <span lang="en">My brother ___ (watch) TV every evening.</span></li>
+            <li>Signalordet <b lang="en">every evening</b> visar en vana → <b>present simple</b>.</li>
+            <li>Present simple har inget hjälpverb: välj <b>(inget)</b>.</li>
+            <li><span lang="en">My brother</span> = he → verbet får -s: <b lang="en">watches</b>.</li>
+            <li>Klart: <b lang="en">My brother watches TV every evening.</b></li>
+          </ol></details>
+        <p class="sentence-line" id="build-text"></p>
+        <div class="tiles-wrap">
+          <p class="label">Hjälpverb</p>
+          <div class="tiles" id="build-aux"></div>
+          <p class="label">Verbform</p>
+          <div class="tiles" id="build-verb"></div>
+        </div>
+        <p class="feedback" id="build-fb" aria-live="assertive"></p>
+        <div class="row"><button class="primary" id="build-check" type="button" disabled>Kolla</button><button class="link" id="build-hint" type="button">Ledtråd</button><button class="secondary" id="build-next" type="button" hidden>Nästa</button></div>
+      </div>
+      <div class="result" id="build-res"></div>
+    </section>
+
+    <!-- Station 4: irregular verbs – three steps -->
+    <section class="screen" id="irr" hidden>
+      <h2>Verbstegen <span class="count" id="irr-count"></span></h2>
+      <div id="irr-play">
+        <div class="dots" id="irr-dots" aria-hidden="true"></div>
+        <p class="task" id="irr-step"></p>
+        <div class="ladder" id="irr-ladder"></div>
+        <div class="choices four" id="irr-choices"></div>
+        <p class="feedback" id="irr-fb" aria-live="assertive"></p>
+        <button class="secondary" id="irr-next" type="button" hidden>Nästa verb</button>
+      </div>
+      <div class="result" id="irr-res"></div>
+    </section>
+
+    <!-- Station 5: one verb in the text is wrong – find it and fix it -->
+    <section class="screen" id="fix" hidden>
+      <h2>Rätta texten <span class="count" id="fix-count"></span></h2>
+      <div id="fix-play">
+        <div class="dots" id="fix-dots" aria-hidden="true"></div>
+        <p class="task" id="fix-step"></p>
+        <figure class="note"><figcaption id="fix-kind"></figcaption><p class="note-text" id="fix-text" lang="en"></p></figure>
+        <div class="choices" id="fix-choices"></div>
+        <p class="feedback" id="fix-fb" aria-live="assertive"></p>
+        <button class="secondary" id="fix-next" type="button" hidden>Nästa text</button>
+      </div>
+      <div class="result" id="fix-res"></div>
+    </section>
+
+    <!-- The final quiz: an explanation after every answer, right or wrong -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutprovet <span class="count" id="quiz-count"></span></h2>
+      <div id="quiz-play">
+        <div class="dots" id="quiz-dots" aria-hidden="true"></div>
+        <p class="question" id="q-text"></p>
+        <div class="choices" id="q-choices"></div>
+        <p class="feedback" id="q-fb" aria-live="assertive"></p>
+        <button class="secondary" id="q-next" type="button" hidden>Nästa fråga</button>
+      </div>
+      <div class="result" id="quiz-res"></div>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="info" hidden>
+      <h2>Till läraren</h2>
+      <div class="stage text">
+        <p><b>Tempusresan</b> tränar engelska tempus för åk 7–9: present simple, present continuous, past simple, past continuous, present perfect och future (will / be going to), de vanligaste oregelbundna verben och att välja tempus i ett sammanhang. Instruktionerna är på svenska, uppgifterna på engelska.</p>
+        <h3>Lgr22, engelska 7–9 (centralt innehåll)</h3>
+        <ul class="lgr">
+          <li><b>EN.7-9.2.7</b> Språkliga företeelser, däribland uttal, grammatiska strukturer och satsbyggnad, ord med olika stilvärden och fasta språkliga uttryck samt stavning, i det språk eleverna möter.</li>
+          <li><b>EN.7-9.3.3</b> Språkliga företeelser, däribland uttal, ord och fasta språkliga uttryck, grammatiska strukturer och satsbyggnad samt stavning i elevernas egen produktion och interaktion.</li>
+          <li><b>EN.7-9.3.4</b> Bearbetning av egna muntliga och skriftliga framställningar för att förtydliga, variera, precisera och anpassa kommunikationen efter syfte, mottagare och sammanhang.</li>
+          <li><b>EN.7-9.1.2</b> Vardagliga situationer, intressen, aktiviteter och händelseförlopp.</li>
+        </ul>
+        <h3>Så kan du använda den på en lektion</h3>
+        <ol>
+          <li>Visa Tidsmaskinen på tavlan. Läs ett uppdrag högt och låt klassen gissa <i>när</i> och <i>hur</i> innan någon flyttar reglaget – sedan ser alla svaret direkt.</li>
+          <li>Eleverna arbetar två och två med Signalorden och Verbbygget (10–15 min) och förklarar för varandra varför.</li>
+          <li>Avsluta med Rätta texten eller Slutprovet. Varje resultat har en fråga under "Prata om det" för ett kort samtal i klassen – och låt sedan eleverna rätta tempus i en egen text.</li>
+        </ol>
+        <p class="fine">Uppgifterna slumpas ur banker som är minst tre gånger så stora som en omgång. En uppgift som blev fel (eller löstes med ledtråd) kommer tillbaka senare i omgången. En station räknas som <b>klar</b> när en omgång har minst 80 % rätt på första försöket (till exempel 5 av 6). Brittisk stavning (travelled, practise). Ingen inloggning, ingen talsyntes, inget lämnar enheten.</p>
+      </div>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
